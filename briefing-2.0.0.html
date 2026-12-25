@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UNDO 2.0.0: a one-page briefing on the changes from 1.0.0, in Simplified Technical English.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:,">
+<title>UNDO 2.0.0: Briefing on changes from 1.0.0</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a controlled engineering document — document-control block, numbered sections, one measured column. */
+:root {
+  --bg: #f6f7f4; --paper: #ffffff; --fg: #1d2229; --muted: #5a6470; --rule: #d6dad3;
+  --accent: #2f5d8a; --accent-ink: #ffffff; --code-bg: #eef1ec; --stamp: #9a3b2e;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15181c; --paper: #1c2026; --fg: #e4e7e2; --muted: #9aa3ad; --rule: #333a42;
+  --accent: #7fa7d1; --accent-ink: #0f1419; --code-bg: #12151a; --stamp: #d97b6a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15181c; --paper: #1c2026; --fg: #e4e7e2; --muted: #9aa3ad; --rule: #333a42;
+  --accent: #7fa7d1; --accent-ink: #0f1419; --code-bg: #12151a; --stamp: #d97b6a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.55; font-size: 16px; }
+.wrap { max-width: 46rem; margin: 0 auto; padding-block: 2rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.control { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--accent); padding: 1.1rem 1.25rem; margin-bottom: 2rem; font-family: var(--mono); font-size: .8rem; }
+.control dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; }
+.control dt { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: .7rem; align-self: baseline; }
+.control dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.stamp { display: inline-block; border: 1.5px solid var(--stamp); color: var(--stamp); padding: .05rem .45rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; font-size: .7rem; transform: rotate(-1.5deg); }
+.note { color: var(--muted); font-size: .85rem; margin: 0 0 2rem; max-width: 40rem; }
+.note a { color: var(--accent); }
+#doc h1 { font-size: 1.9rem; line-height: 1.15; text-wrap: balance; margin: 0 0 .5rem; letter-spacing: -.01em; }
+#doc h2 { font-size: 1.3rem; margin: 2.6rem 0 .8rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); text-wrap: balance; }
+#doc h3 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; text-wrap: balance; }
+#doc h4 { font-size: .95rem; margin: 1.4rem 0 .4rem; font-family: var(--mono); font-weight: 500; }
+#doc p, #doc li { max-width: 42rem; }
+#doc ul, #doc ol { padding-left: 1.3rem; }
+#doc code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .35em; border-radius: 3px; }
+#doc pre { background: var(--code-bg); border: 1px solid var(--rule); padding: .9rem 1rem; overflow-x: auto; font-size: .8rem; line-height: 1.5; }
+#doc pre code { background: none; padding: 0; font-size: inherit; }
+#doc .tbl { overflow-x: auto; margin: 1rem 0; }
+#doc table { border-collapse: collapse; width: 100%; font-size: .86rem; font-variant-numeric: tabular-nums; }
+#doc th, #doc td { border: 1px solid var(--rule); padding: .45rem .6rem; vertical-align: top; text-align: left; }
+#doc th { background: var(--code-bg); font-weight: 600; }
+#doc blockquote { border-left: 3px solid var(--accent); margin: 1rem 0; padding: .2rem 1rem; color: var(--muted); }
+#doc strong { font-weight: 600; }
+#doc em { font-style: italic; }
+#doc a { color: var(--accent); }
+.toc { background: var(--paper); border: 1px solid var(--rule); padding: 1rem 1.25rem; margin: 0 0 1.5rem; font-size: .9rem; }
+.toc h2 { margin: 0 0 .5rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border: 0; padding: 0; }
+.toc ol { margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
+.toc li { break-inside: avoid; margin: .15rem 0; }
+.toc a { color: var(--fg); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 520px) { .toc ol { columns: 1; } .control dl { grid-template-columns: 1fr; gap: .1rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<style>html{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>.brief h1{font-size:1.45rem;line-height:1.25;margin:0 0 1.2rem}.brief h2{font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-top:1px solid var(--rule);padding-top:.9rem;margin:1.6rem 0 .5rem}.brief p,.brief li{max-width:40rem}.brief ul,.brief ol{padding-left:1.3rem;margin:.4rem 0 .8rem}.brief li{margin:.2rem 0}.brief code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:.05rem .3rem;border-radius:2px}.brief table{border-collapse:collapse;margin:.6rem 0 1rem;font-size:.92rem}.brief th,.brief td{border-bottom:1px solid var(--rule);padding:.3rem 1.4rem .3rem 0;text-align:left}.brief td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}.brief th{color:var(--muted);font-weight:500;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}.back{font-family:var(--mono);font-size:.8rem;margin:0 0 1.2rem}.back a{color:var(--accent)}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <p class="back"><a href="./">UNDO 1.0.0 deliverable</a> · <a href="spec-2.0.0.html">UNDO 2.0.0 specification</a></p>
+  <div class="control">
+    <dl>
+      <dt>Document</dt><dd>Briefing on the changes in UNDO 2.0.0</dd>
+      <dt>Status</dt><dd>Draft</dd>
+      <dt>Authority</dt><dd>UNDO 2.0.0 specification</dd>
+    </dl>
+  </div>
+  <article class="brief">
+    <h1>UNDO 2.0.0: Briefing on changes from 1.0.0</h1>
+    <p>The numeric figures are acceptance targets, unless a sentence in the specification gives a different status. No 2.0.0 component is built or measured yet.</p>
+    <h2>The command</h2>
+    <p>Version 1.0.0 is one Python file. It needs an interpreter and can show reports. In 2.0.0, <code>undo</code> is one static executable for each platform. It makes one system call: process exit. It writes no output and accepts no arguments.</p>
+    <h2>The companion components</h2>
+    <ul>
+      <li><code>undo-env</code> checks, creates, runs and releases the qualified launch environment. This environment is a disposable virtual machine.</li>
+      <li><code>undo-observe</code> is the independent observer. It compares a run with a control and issues a verdict.</li>
+      <li><code>undo-install</code> records each installed file in a receipt. It uses the receipt to reverse the installation.</li>
+      <li><code>undo-shell</code> is the shell integration. Its function returns the exit status that preceded the call.</li>
+      <li><code>undo-report</code> shows the version, help, scope and plan.</li>
+    </ul>
+    <h2>Exit status</h2>
+    <p>A direct launch returns <code>3</code>. If you supply an argument, it returns <code>2</code>. A qualified launch uses <code>undo-env run</code>, which can return these statuses:</p>
+    <ul>
+      <li><code>0</code>: The observer found the run within budget for the named profile and manifest.</li>
+      <li><code>1</code>: An operational error occurred.</li>
+      <li><code>2</code>: The arguments are incorrect.</li>
+      <li><code>4</code>: A minimum of one difference was more than the budget.</li>
+      <li><code>5</code>: The host or profile did not qualify, and the command did not start.</li>
+      <li><code>6</code>: The measurement is not complete, or the audit export has no acknowledgement.</li>
+    </ul>
+    <h2>Limitation register</h2>
+    <table>
+      <thead><tr><th>Disposition</th><th>Entries</th></tr></thead>
+      <tbody>
+        <tr><td>Closed</td><td class="num">4</td></tr>
+        <tr><td>Moved</td><td class="num">5</td></tr>
+        <tr><td>Reduced</td><td class="num">4</td></tr>
+        <tr><td>Carried forward</td><td class="num">2</td></tr>
+        <tr><td>New</td><td class="num">4</td></tr>
+        <tr><td>Total</td><td class="num">19</td></tr>
+      </tbody>
+    </table>
+    <p>Two entries are carried forward:</p>
+    <ul>
+      <li><strong>L-06, audit records:</strong> These records belong to the authorities that collect them, and no component is permitted to change them.</li>
+      <li><strong>L-08, human memory:</strong> No technical inverse exists.</li>
+    </ul>
+    <h2>Documentation</h2>
+    <p>FAQ entry 16 of 1.0.0 is withdrawn. Its number is retired.</p>
+    <h2>Migration procedure</h2>
+    <ol>
+      <li>Suspend each scheduler entry, script and unit that starts 1.0.0.</li>
+      <li>Run <code>undo-install fetch</code>. Verify the signature.</li>
+      <li>Run <code>undo-install apply</code>. Do not install over the 1.0.0 file.</li>
+      <li>Run <code>undo-install verify</code>.</li>
+      <li>Run <code>/opt/undo/bin/undo</code>. Make sure that the status is <code>3</code>.</li>
+      <li>Change each launch line to <code>/opt/undo/bin/undo</code>. Remove the interpreter and all flags.</li>
+      <li>Use <code>undo-report</code> for the version, help, scope and plan.</li>
+      <li>Set each job to accept <code>3</code>. Disable automatic retry.</li>
+      <li>Remove Python imports of 1.0.0 functions.</li>
+      <li>Resume one entry. Make sure that one run is complete. Resume the other entries.</li>
+      <li>Keep the 1.0.0 file until you do not need it. Verify its digest. Remove it manually.</li>
+      <li>Replace local copies of the 1.0.0 documentation. Remove references to FAQ entry 16.</li>
+    </ol>
+    <p>An invalid call shows no message. A keyboard interrupt stops the command by signal.</p>
+    <h2>Platforms</h2>
+    <p>Version 2.0.0 supports Linux on x86-64 and AArch64. On other platforms, stay on 1.0.0 until 2.1.0. The plan for 2.1.0 has these items:</p>
+    <ul>
+      <li>A feasibility study and budgets for macOS and Windows</li>
+      <li>Native commands for each approved platform</li>
+      <li>SSO for distribution administration only</li>
+      <li>Energy and storage-device counters in the manifest</li>
+    </ul>
+  </article>
+</div>
+</body>
+</html>
