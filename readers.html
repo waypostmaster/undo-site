@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UNDO described for general readers, operators, security teams, build engineers, instructors, assessors and purchasers.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:,">
+<title>UNDO for each reader</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="index.html">undo</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">Overview</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="register.html">Limitation register</a>
+      <a href="applications.html">Applications</a>
+      <a href="readers.html" aria-current="page">For each reader</a>
+      <a href="documents.html">Documents</a>
+    </nav>
+  </div>
+</header>
+<div class="control">
+  <div class="wrap">
+    <dl>
+      <div><dt>Page</dt><dd>For each reader</dd></div>
+      <div><dt>Released</dt><dd>1.0.0</dd></div>
+      <div><dt>In specification</dt><dd>2.0.0</dd></div>
+      <div><dt>Status</dt><dd><span class="stamp">Draft for client review</span></dd></div>
+    </dl>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <div class="col">
+      <p class="eyebrow">By reader</p>
+      <h1>For each reader</h1>
+      <p class="lede">Seven accounts of the program, one for each kind of reader. The statements about the program come from the specification, and each account links to the page that holds the detail.</p>
+    </div>
+    <ul class="jump">
+      <li><a href="#general">A general reader</a></li>
+      <li><a href="#operators">Operators</a></li>
+      <li><a href="#security">Security and audit teams</a></li>
+      <li><a href="#build">Build and release engineers</a></li>
+      <li><a href="#teaching">Instructors and students</a></li>
+      <li><a href="#assessors">Independent assessors</a></li>
+      <li><a href="#purchasers">Purchasers and reviewers</a></li>
+    </ul>
+    <div class="notice col">
+      <p>Version 1.0.0 is the released version. Version 2.0.0 is a specification in draft. No 2.0.0 component is built or measured. Numeric figures on this site are acceptance targets unless a sentence says otherwise.</p>
+    </div>
+
+    <section class="aud" id="general">
+      <h2>A general reader</h2>
+      <p class="one">When a program runs, the computer keeps records of it, such as which program started and when. <code>undo</code> is a small program, and its documentation lists the known effects of a run, as far as they are inventoried.</p>
+      <dl>
+        <dt>What it is</dt><dd>A small program. Version 1.0.0 is one Python file. Version 2.0.0 is specified for Linux computers. It is specified to start, report a number to the system and stop, and to show nothing on the screen.</dd>
+        <dt>What is new</dt><dd>Version 1.0.0 listed 14 kinds of effect that it did not undo. For a direct launch, version 2.0.0 is specified to remove 3 of them. In a qualified launch, a separate program compares the prepared environment where <code>undo</code> ran with a control, and reports each difference it finds.</dd>
+        <dt>What it does not do</dt><dd>It does not remove a record that a security system keeps, and no component is permitted to. It does not change what a person remembers. Some effects are not measured, and the documentation lists them as unknown or unmeasured.</dd>
+        <dt>Read next</dt><dd><a href="index.html">Overview</a>, then the <a href="register.html">limitation register</a>.</dd>
+      </dl>
+    </section>
+
+    <section class="aud" id="operators">
+      <h2>Operators and system administrators</h2>
+      <p class="one">A direct installation requires <code>undo</code> and <code>undo-install</code>. Call the command by its absolute path and treat status <code>3</code> as the completed outcome.</p>
+      <dl>
+        <dt>What you run</dt><dd><code>/opt/undo/bin/undo</code>, with no arguments, no interpreter and no flags. Any argument returns <code>2</code> with no output.</dd>
+        <dt>Statuses</dt><dd>A direct launch returns <code>3</code> on every argument-free run. Set each job to accept <code>3</code> and disable automatic retry. Only <code>undo-env</code> may return <code>0</code> for an execution, and only on a conforming verdict from the observer. Jobs that need a conforming verdict must call <code>undo-env run</code>, accept only <code>0</code>, and must not retry <code>6</code> automatically.</dd>
+        <dt>Installation</dt><dd><code>undo-install</code> writes a receipt before the first installed file. Reversal removes only artifacts whose path and digest match the receipt, and reports each artifact left in place.</dd>
+        <dt>Privilege and network</dt><dd>The command runs without elevated privilege. <code>undo-env</code> may require access to the host virtualisation device and permission to lock guest memory. <code>undo-install</code> requires write access to its destination. No component except <code>undo-install fetch</code> may use the network. No component runs on a schedule or remains resident unless you arrange it.</dd>
+        <dt>Coming from 1.0.0</dt><dd>The flags, the Python imports, and statuses <code>0</code> and <code>1</code> from the command are removed. The <a href="documents.html#migration">migration procedure</a> has 8 steps.</dd>
+        <dt>Read next</dt><dd><a href="how-it-works.html">How it works</a> and <a href="documents.html">Documents</a>.</dd>
+      </dl>
+    </section>
+
+    <section class="aud" id="security">
+      <h2>Security and audit teams</h2>
+      <p class="one">No component may delete, alter, delay, filter or suppress an audit record. A run adds records, and where recording is configured a missing record is a failed test.</p>
+      <dl>
+        <dt>The exclusion</dt><dd>The rule also covers security events and monitoring observations. The specification calls it a permanent exclusion, not a limitation awaiting a mechanism.</dd>
+        <dt>In the qualified environment</dt><dd>Guest audit follows host policy. Records are exported through a one-way channel before release. If the host collector does not acknowledge them, <code>undo-env</code> retains the guest and returns <code>6</code>.</dd>
+        <dt>Shell history</dt><dd>The shell integration never edits a history file. Common shells can be set to omit a line that begins with a space. Where an organisation designates shell history as an audit source, that setting must not be used.</dd>
+        <dt>Trusted computing base</dt><dd>A compromised kernel, virtual-machine monitor or observer defeats the verdict. All three are named in the trusted computing base.</dd>
+        <dt>A procedure for you</dt><dd><a href="applications.html">Application 1</a> uses one run of the command to confirm that process-start telemetry reaches the central collector.</dd>
+        <dt>Read next</dt><dd>Entry L-06 in the <a href="register.html">limitation register</a>.</dd>
+      </dl>
+    </section>
+
+    <section class="aud" id="build">
+      <h2>Build and release engineers</h2>
+      <p class="one">The release artifact is specified as a static executable of at most 4,096 bytes, reproducible from source, with a detached signature and a published digest.</p>
+      <dl>
+        <dt>Build</dt><dd>Two builds from the same source and toolchain must be byte-identical. The command names no program interpreter and no shared library. Each platform requires its own build, review and certification.</dd>
+        <dt>Source</dt><dd>The complete source must fit in one review: no more than 100 lines per architecture, including comments.</dd>
+        <dt>Release gate</dt><dd>Test V-01 inspects headers, segments, size and disassembly of the release file. In the release gate, test V-12 parses the FAQ sequence in every released document; a test document that contains an entry numbered 16 must be rejected.</dd>
+        <dt>A procedure for you</dt><dd><a href="applications.html">Application 2</a> checks a clean-workspace gate in both directions.</dd>
+        <dt>Read next</dt><dd>The net effect budget in <a href="how-it-works.html">How it works</a>, and the test register in section 10 of the <a href="spec-2.0.0.html">specification</a>.</dd>
+      </dl>
+    </section>
+
+    <section class="aud" id="teaching">
+      <h2>Instructors and students</h2>
+      <p class="one">The process makes one system call and has complete, reviewable source, so any other trace must originate with the shell, kernel, loader or monitoring tools.</p>
+      <dl>
+        <dt>The exercise</dt><dd>Two copies of one virtual-machine snapshot per group. The command runs in one; the other is the control. Students predict every trace, then search for it.</dd>
+        <dt>The reference</dt><dd>Register entries L-01 to L-14 are the published list to assess findings against. Each finding is classified as found, not found or not measurable with the tools supplied.</dd>
+        <dt>Its limit</dt><dd>The exercise covers execution traces only. Persistence, network activity and deliberate concealment need other specimens. The students' own tools leave traces too.</dd>
+        <dt>Read next</dt><dd><a href="applications.html">Application 3</a> and the <a href="register.html">limitation register</a>.</dd>
+      </dl>
+    </section>
+
+    <section class="aud" id="assessors">
+      <h2>Independent assessors</h2>
+      <p class="one">You repeat the acceptance campaign from the published artifacts, and the observer does not know which arm is the treatment.</p>
+      <dl>
+        <dt>Your part</dt><dd>Step 5 of the campaign: a person outside the development team repeats steps 1 to 4, using 100 pairs in the comparison step.</dd>
+        <dt>The evidence</dt><dd>Certification accepts paired evidence only. The verdict must list measured, noise and unknown surfaces, protected differences, manifest version and trial count.</dd>
+        <dt>The bound</dt><dd>The figure in the specification is for the full campaign: with 1,000 independent matched pairs and no difference observed, the approximate 95% upper bound on the rate of occurrence is 0.3%. The verdict must quote the number of pairs and the bound.</dd>
+        <dt>What a verdict covers</dt><dd>Certification applies only to the named manifest version, which is published with its list of unknown surfaces. Status <code>0</code> does not certify the full requirement.</dd>
+        <dt>Attestation</dt><dd>An auditor watches one direct launch through an independent monitoring channel and confirms in writing whether the record remains and whether they recall the event. The expected answer to both is yes.</dd>
+        <dt>Read next</dt><dd>The acceptance campaign in <a href="how-it-works.html">How it works</a>.</dd>
+      </dl>
+    </section>
+
+    <section class="aud" id="purchasers">
+      <h2>Purchasers and contract reviewers</h2>
+      <p class="one">Version 2.0.0 is a draft specification with seven questions open for the client. Acceptance is proposed against a testable budget, with the full requirement reported separately.</p>
+      <dl>
+        <dt>What is delivered today</dt><dd>Version 1.0.0, as an engineering deliverable whose test plan was supplied without execution results, and the 2.0.0 specification and roadmap in draft. No 2.0.0 component is built or measured.</dd>
+        <dt>What 2.0.0 would deliver</dt><dd>Six components: the command and five companions. Platforms: Linux on x86-64 and AArch64. Other platforms are scheduled for 2.1.0.</dd>
+        <dt>How acceptance is decided</dt><dd>Against the net effect budget, by a component the command does not contain, launch or control, and then by a person outside the development team.</dd>
+        <dt>What stays open</dt><dd>The full requirement remains unmet. Two register entries, L-06 and L-08, are carried forward.</dd>
+        <dt>Questions for the client</dt><dd>Section 14 of the specification lists seven, each with a recommended position and the milestone before which an answer is needed. The first asks whether contractual acceptance will be decided against the budget.</dd>
+        <dt>Read next</dt><dd><a href="documents.html">Documents</a> and section 14 of the <a href="spec-2.0.0.html">specification</a>.</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>The 2.0.0 specification is the authority for every statement about 2.0.0 on this site.</span>
+    <span><a href="spec-2.0.0.html">Specification</a> · <a href="briefing-2.0.0.html">Briefing</a> · <a href="deliverable-1.0.0.html">1.0.0 deliverable</a></span>
+  </div>
+</footer>
+</body>
+</html>

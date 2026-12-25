@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UNDO documents: the 2.0.0 specification, the briefing, the 1.0.0 deliverable, the roadmap, breaking changes and the migration procedure.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:,">
+<title>UNDO documents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="index.html">undo</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">Overview</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="register.html">Limitation register</a>
+      <a href="applications.html">Applications</a>
+      <a href="readers.html">For each reader</a>
+      <a href="documents.html" aria-current="page">Documents</a>
+    </nav>
+  </div>
+</header>
+<div class="control">
+  <div class="wrap">
+    <dl>
+      <div><dt>Page</dt><dd>Documents</dd></div>
+      <div><dt>Released</dt><dd>1.0.0</dd></div>
+      <div><dt>In specification</dt><dd>2.0.0</dd></div>
+      <div><dt>Status</dt><dd><span class="stamp">Draft for client review</span></dd></div>
+    </dl>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <div class="col">
+      <p class="eyebrow">Specification, briefing, roadmap, migration</p>
+      <h1>Documents</h1>
+      <p class="lede">The published documents are listed below. The 2.0.0 specification is the authority for statements about 2.0.0. This site and the briefing summarise it.</p>
+    </div>
+    <div class="notice col">
+      <p>Version 1.0.0 is the released version. Version 2.0.0 is a specification in draft. No 2.0.0 component is built or measured. Numeric figures on this site are acceptance targets unless a sentence says otherwise.</p>
+    </div>
+
+    <h2>Published documents</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Document</th><th>Contents</th><th>Format</th></tr></thead>
+        <tbody>
+          <tr><td><a href="spec-2.0.0.html">UNDO 2.0.0: Product Specification and Engineering Roadmap</a></td><td>Fourteen sections: requirement, register, architecture, interface, verification, applications, roadmap, migration, open questions</td><td><a href="spec-2.0.0.md">Markdown</a></td></tr>
+          <tr><td><a href="briefing-2.0.0.html">UNDO 2.0.0: Briefing on changes from 1.0.0</a></td><td>One page, in Simplified Technical English</td><td><a href="briefing-2.0.0.md">Markdown</a></td></tr>
+          <tr><td><a href="deliverable-1.0.0.html">UNDO 1.0.0: Engineering Deliverable</a></td><td>Nine sections, including the full 1.0.0 implementation</td><td><a href="undo-deliverable.md">Markdown</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="builds">Builds</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Version</th><th>Specification</th><th>Build</th></tr></thead>
+        <tbody>
+          <tr><td class="id">1.0.0</td><td><a href="deliverable-1.0.0.html">Engineering deliverable</a></td><td>The complete implementation is section 3 of the deliverable. It is one Python file. No separate download is published.</td></tr>
+          <tr><td class="id">2.0.0</td><td><a href="spec-2.0.0.html">Product specification and engineering roadmap</a></td><td>None. No 2.0.0 component is built.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="roadmap">Roadmap</h2>
+    <p class="col">Sizes are relative: S is contained within one component; M spans one component and its tests; L spans several components; XL requires new infrastructure and repeated qualification. They are not delivery dates.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Milestone</th><th>Release</th><th>Size</th><th>Depends on</th></tr></thead>
+        <tbody>
+          <tr><td>M0 Baseline</td><td>None</td><td class="id">M</td><td>1.0.0</td></tr>
+          <tr><td>M1 Command</td><td class="id">2.0.0-alpha.1</td><td class="id">M</td><td>M0</td></tr>
+          <tr><td>M2 Observer</td><td class="id">2.0.0-alpha.2</td><td class="id">L</td><td>M0</td></tr>
+          <tr><td>M3 Qualified environment</td><td class="id">2.0.0-beta.1</td><td class="id">XL</td><td>M1, M2</td></tr>
+          <tr><td>M4 Lifecycle, shell and documentation</td><td class="id">2.0.0-beta.2</td><td class="id">L</td><td>M1</td></tr>
+          <tr><td>M5 Qualification</td><td class="id">2.0.0-rc.1</td><td class="id">L</td><td>M3, M4</td></tr>
+          <tr><td>M6 General availability</td><td class="id">2.0.0</td><td class="id">S</td><td>M5</td></tr>
+          <tr><td>M7 Platform extension</td><td class="id">2.1.0</td><td class="id">XL</td><td>M6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="col">M1 and M2 may proceed in parallel and must be staffed by different people. M4 may proceed alongside M3. The 1.0.0 test plan was supplied without execution results; M0 supplies them, so that later reductions are measured against evidence. Work packages, owners and exit criteria for each milestone are in section 12 of the specification.</p>
+
+    <h2>Breaking changes</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>ID</th><th>Change</th><th>Action for callers</th></tr></thead>
+        <tbody>
+          <tr><td class="id">BC-01</td><td>The file is a native executable, not Python source.</td><td>Remove <code>python3 -I -S -B</code> from the launch line.</td></tr>
+          <tr><td class="id">BC-02</td><td><code>--help</code>, <code>--version</code>, <code>--dry-run</code> and <code>--verbose</code> are removed.</td><td>Use <code>undo-report help</code>, <code>version</code>, <code>plan</code> and <code>scope</code>.</td></tr>
+          <tr><td class="id">BC-03</td><td>An invalid call prints no message.</td><td>Inspect the status.</td></tr>
+          <tr><td class="id">BC-04</td><td>Status <code>0</code> is no longer returned by the command.</td><td>Do not use the command for version checks.</td></tr>
+          <tr><td class="id">BC-05</td><td>Status <code>1</code> is no longer returned by the command.</td><td>Treat a launch failure as a condition reported by the parent.</td></tr>
+          <tr><td class="id">BC-06</td><td>Keyboard interruption is no longer handled and converted to <code>130</code>.</td><td>Expect termination by signal. Many shells still display <code>130</code>.</td></tr>
+          <tr><td class="id">BC-07</td><td><code>undo-report plan</code> returns <code>0</code>; <code>--dry-run</code> returned <code>3</code>.</td><td>Update any check on the preview.</td></tr>
+          <tr><td class="id">BC-08</td><td>Python functions are no longer available for import.</td><td>Remove test imports.</td></tr>
+          <tr><td class="id">BC-09</td><td>Supported platforms are Linux on x86-64 and AArch64.</td><td>Remain on 1.0.0 elsewhere until 2.1.0.</td></tr>
+          <tr><td class="id">BC-10</td><td>FAQ number 16 is retired.</td><td>Remove references and links to it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="migration">Migration from 1.0.0</h2>
+    <p class="col">This is the procedure in section 13.2 of the specification. It cannot be run until 2.0.0 is released.</p>
+    <ol class="steps col">
+      <li>List every scheduler entry, script and unit that starts 1.0.0, and suspend them.</li>
+      <li>Run <code>undo-install fetch</code>, verify the signature, and run <code>undo-install apply</code>. Do not install over the 1.0.0 file.</li>
+      <li>Run <code>undo-install verify</code>. Run <code>/opt/undo/bin/undo</code> and confirm status <code>3</code>.</li>
+      <li>Change each launch line to <code>/opt/undo/bin/undo</code>, without an interpreter or flags. Keep <code>3</code> as the accepted status.</li>
+      <li>Prefer a scheduler that starts a program directly. A classic cron entry starts a shell first, and the shell adds its own process effects.</li>
+      <li>Resume one entry, confirm one completed run in the scheduler's records, then resume the others.</li>
+      <li>Remove the 1.0.0 file manually after confirming its digest. Version 1.0.0 produced no receipt, so the installer will not remove it.</li>
+      <li>Replace any local copy of the 1.0.0 documentation with the 2.0.0 set.</li>
+    </ol>
+    <div class="col">
+      <p>To return to 1.0.0, suspend the entries, restore the former launch lines, and run <code>undo-install reverse</code>. Keep the 1.0.0 file until this option is no longer required.</p>
+      <p>Jobs that need a conforming verdict must call <code>undo-env run</code>, accept only <code>0</code>, and send every other status to an operator. They must not retry <code>6</code> automatically, because a retained guest may hold audit records awaiting export.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>The 2.0.0 specification is the authority for every statement about 2.0.0 on this site.</span>
+    <span><a href="spec-2.0.0.html">Specification</a> · <a href="briefing-2.0.0.html">Briefing</a> · <a href="deliverable-1.0.0.html">1.0.0 deliverable</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Five procedures that use UNDO, each with its grounds and its limit.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:,">
+<title>UNDO applications</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="index.html">undo</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">Overview</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="register.html">Limitation register</a>
+      <a href="applications.html" aria-current="page">Applications</a>
+      <a href="readers.html">For each reader</a>
+      <a href="documents.html">Documents</a>
+    </nav>
+  </div>
+</header>
+<div class="control">
+  <div class="wrap">
+    <dl>
+      <div><dt>Page</dt><dd>Applications</dd></div>
+      <div><dt>Released</dt><dd>1.0.0</dd></div>
+      <div><dt>In specification</dt><dd>2.0.0</dd></div>
+      <div><dt>Status</dt><dd><span class="stamp">Draft for client review</span></dd></div>
+    </dl>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <div class="col">
+      <p class="eyebrow">Section 11 of the specification</p>
+      <h1>Applications</h1>
+      <p class="lede">Five procedures. Each relies only on properties in the specification: a known digest, one process, no output, a fixed status, and a bounded, published list of effects.</p>
+    </div>
+    <div class="notice col">
+      <p>Version 1.0.0 is the released version. Version 2.0.0 is a specification in draft. No 2.0.0 component is built or measured. Numeric figures on this site are acceptance targets unless a sentence says otherwise.</p>
+    </div>
+    <p class="col small">The procedures are reproduced from the specification. They are not yet tested against a 2.0.0 build, because none exists.</p>
+
+    <h2>1. Confirming that process-start telemetry is recorded</h2>
+    <div class="col">
+      <p class="small">Corporate. For a security operations engineer responsible for audit or endpoint coverage.</p>
+      <p>On a Linux host with an existing audit rule for program execution, run the command once and query for it:</p>
+<pre><code>/opt/undo/bin/undo
+ausearch -x /opt/undo/bin/undo --start recent</code></pre>
+      <p>Then locate the same event in the central collector by host, time and file digest, and record the delay between the two. Repeat after each sensor upgrade or policy change.</p>
+      <p><strong>Grounds.</strong> The expected result is known in advance: one program execution, with a published digest and exit status <code>3</code>. The command opens no connection and creates no file, so the test adds no unrelated events to investigate. A missing central event with a present local event places the fault between the two.</p>
+      <p><strong>Limit.</strong> The test covers the process-start path on one host at one time. It does not show that the sensor would detect hostile behaviour or record file and network activity.</p>
+    </div>
+
+    <h2>2. Checking a clean-workspace gate in continuous integration</h2>
+    <div class="col">
+      <p class="small">Corporate. For a build engineer who maintains a gate that rejects jobs that modify the source tree.</p>
+      <p class="small">Run this as a script. If a check fails, <code>exit 1</code> ends the shell that runs it. The script creates and then removes a file named <code>gate-probe.tmp</code> in the current directory, and so removes any existing file of that name. It leaves the temporary report directory in place.</p>
+      <p>Exercise the gate in both directions, with the reports stored outside the tree:</p>
+<pre><code>export GIT_OPTIONAL_LOCKS=0
+reports=$(mktemp -d)
+state() { git status --porcelain --untracked-files=all --ignored; }
+
+state &gt; "$reports/before"
+rc=0; /opt/undo/bin/undo || rc=$?
+test "$rc" -eq 3 || exit 1
+state &gt; "$reports/after"
+cmp "$reports/before" "$reports/after" || exit 1      # must match
+
+touch gate-probe.tmp
+state &gt; "$reports/changed"
+rm gate-probe.tmp
+if cmp -s "$reports/before" "$reports/changed"; then exit 1; fi   # must differ</code></pre>
+      <p><strong>Grounds.</strong> A gate can fail in two ways: by accepting a changed tree or by rejecting an unchanged one. The command supplies the unchanged case with a real process launch, and the probe file supplies the changed case. If the first comparison fails, the difference came from the runner, a concurrent job or the gate itself.</p>
+      <p><strong>Limit.</strong> The comparison covers what the version-control tool reports. It does not cover repository internals, caches or files outside the tree.</p>
+    </div>
+
+    <h2>3. Teaching the traces left by a single process</h2>
+    <div class="col">
+      <p class="small">Educational. For an instructor and students in an operating-systems, digital-forensics or incident-response course.</p>
+      <p>Give each group two copies of one virtual-machine snapshot. The group runs the command in one copy and leaves the other as the control. Students first predict every trace, then search for evidence in access times, process accounting, shell history, the audit log and the system journal. A separate run shows the complete system-call sequence:</p>
+<pre><code>strace /opt/undo/bin/undo</code></pre>
+      <p>Students compare their findings with register entries L-01 to L-14 and classify each as found, not found or not measurable with the tools supplied.</p>
+      <p><strong>Grounds.</strong> The process makes one system call and has complete, reviewable source, so any other trace must originate with the shell, kernel, loader or monitoring tools. This gives students a bounded search with a published reference for assessment, and it introduces the control sample as part of the method.</p>
+      <p><strong>Limit.</strong> The exercise covers execution traces only. Persistence, network activity and deliberate concealment need other specimens. The students' tools leave traces that must be accounted for separately.</p>
+    </div>
+
+    <h2>4. Rehearsing scheduled-job deployment and rollback</h2>
+    <div class="col">
+      <p class="small">Corporate. For a systems administrator introducing a scheduler, a change procedure or an on-call runbook.</p>
+      <p class="small">Where failure alerting is configured for the unit, this procedure sends a real alert to the on-call contact. Tell them first. The units printed here configure no alerting.</p>
+      <p>Deploy the command as a systemd service with a timer:</p>
+<pre><code># undo-rehearsal.service
+[Service]
+Type=oneshot
+ExecStart=/opt/undo/bin/undo
+SuccessExitStatus=3
+
+# undo-rehearsal.timer
+[Timer]
+OnCalendar=*:0/15
+
+[Install]
+WantedBy=timers.target</code></pre>
+      <p>Enable the timer. Confirm two runs in the journal. Remove <code>SuccessExitStatus=3</code>, reload the manager, and confirm that the failure alert reaches the on-call contact. Restore the setting, then disable the timer, remove both files, reload the manager, and verify that no unit remains.</p>
+      <p><strong>Grounds.</strong> Scheduling, permissions, logging, alerting, approval and rollback are all exercised with real units. The job itself changes no application data, so a mistake in the rehearsal requires no data recovery. The fixed nonzero status provides a repeatable alert test.</p>
+      <p><strong>Limit.</strong> The rehearsal does not test compensation for a job that writes data, holds locks, runs for a long time or depends on other services.</p>
+    </div>
+
+    <h2>5. Checking personal shell history settings</h2>
+    <div class="col">
+      <p class="small">Personal. For a person who wants to confirm what their shell records before typing a command that contains private information.</p>
+      <p>In Bash, with <code>HISTCONTROL=ignorespace</code> set in the start-up file, open a new terminal. Enter the command twice, the second time with one leading space:</p>
+<pre><code>/opt/undo/bin/undo
+ /opt/undo/bin/undo
+history | tail -n 5</code></pre>
+      <p>One new entry for the command should appear. Two entries mean that the setting is not in effect, perhaps because a later line in a start-up file replaced it. Close the terminal, open another, and inspect the saved history in the same way.</p>
+      <p><strong>Grounds.</strong> The check examines the actual combination of shell, start-up files and extensions on that person's machine. The command name is easy to recognise in the list, and both runs have the same known outcome, so the number of entries is the only variable of interest.</p>
+      <p><strong>Limit.</strong> The result applies to that shell and account. It does not cover terminal scrollback, session recording, system auditing or history synchronisation tools. Secrets should still be entered through a method designed for them.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>The 2.0.0 specification is the authority for every statement about 2.0.0 on this site.</span>
+    <span><a href="spec-2.0.0.html">Specification</a> · <a href="briefing-2.0.0.html">Briefing</a> · <a href="deliverable-1.0.0.html">1.0.0 deliverable</a></span>
+  </div>
+</footer>
+</body>
+</html>

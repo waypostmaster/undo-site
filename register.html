@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The UNDO 2.0.0 limitation register: 19 entries and the disposition of each.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:,">
+<title>UNDO limitation register</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="index.html">undo</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">Overview</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="register.html" aria-current="page">Limitation register</a>
+      <a href="applications.html">Applications</a>
+      <a href="readers.html">For each reader</a>
+      <a href="documents.html">Documents</a>
+    </nav>
+  </div>
+</header>
+<div class="control">
+  <div class="wrap">
+    <dl>
+      <div><dt>Page</dt><dd>Limitation register</dd></div>
+      <div><dt>Released</dt><dd>1.0.0</dd></div>
+      <div><dt>In specification</dt><dd>2.0.0</dd></div>
+      <div><dt>Status</dt><dd><span class="stamp">Draft for client review</span></dd></div>
+    </dl>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <div class="col">
+      <p class="eyebrow">Section 4 of the specification</p>
+      <h1>Limitation register</h1>
+      <p class="lede">The register lists the effects of a run that the program does not undo, as far as they are inventoried. Version 1.0.0 had 14 entries and closed none. Version 2.0.0 has 19.</p>
+    </div>
+    <div class="notice col">
+      <p>Version 1.0.0 is the released version. Version 2.0.0 is a specification in draft. No 2.0.0 component is built or measured. Numeric figures on this site are acceptance targets unless a sentence says otherwise.</p>
+    </div>
+
+    <h2>Dispositions</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Disposition</th><th>Meaning</th><th class="num">Entries</th></tr></thead>
+        <tbody>
+          <tr><td><span class="d closed">closed</span></td><td>The mechanism or item that produced the effect is absent from 2.0.0 in every supported form.</td><td class="num">4</td></tr>
+          <tr><td><span class="d moved">moved</span></td><td>The effect is handled by a named component other than the command. What remains without that component is stated.</td><td class="num">5</td></tr>
+          <tr><td><span class="d reduced">reduced</span></td><td>The effect remains, is smaller, and has a stated measurement.</td><td class="num">4</td></tr>
+          <tr><td><span class="d carried">carried forward</span></td><td>The effect remains, and the grounds are stated.</td><td class="num">2</td></tr>
+          <tr><td><span class="d new">new</span></td><td>An effect introduced by a 2.0.0 component.</td><td class="num">4</td></tr>
+          <tr><td></td><td>Total</td><td class="num">19</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Entries L-01 to L-15</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>ID</th><th>Effect</th><th>Disposition</th><th>Mechanism or component</th><th>What remains</th></tr></thead>
+        <tbody>
+          <tr><td class="id">L-01</td><td>Effects before application entry</td><td><span class="d moved">moved</span></td><td>Qualified launch environment; interpreter start-up is removed outright</td><td>On direct launch: parsing by the parent, process creation, loading of one image</td></tr>
+          <tr><td class="id">L-02</td><td>CPU, scheduling, cache, energy and heat</td><td><span class="d reduced">reduced</span></td><td>One system call, at most 16 instructions, one image</td><td>A smaller, nonzero quantity of each</td></tr>
+          <tr><td class="id">L-03</td><td>PID allocation, accounting, counters, wait result</td><td><span class="d moved">moved</span></td><td>Qualified launch environment, whose kernel is discarded</td><td>Host CPU accounting for the environment; on direct launch, one PID and one accounting entry</td></tr>
+          <tr><td class="id">L-04</td><td>Shell history, <code>$?</code>, notifications, integrations</td><td><span class="d moved">moved</span></td><td>Shell integration <code>undo-shell</code>; no shell takes part in the guest launch</td><td>Echo of the typed line, <code>$_</code>, pipeline-status arrays, short-lived recall in some shells</td></tr>
+          <tr><td class="id">L-05</td><td>File access times and metadata</td><td><span class="d moved">moved</span></td><td>Read-only image in the qualified launch environment</td><td>On direct launch, at most one access time</td></tr>
+          <tr><td class="id">L-06</td><td>Audit records, telemetry, remote collectors</td><td><span class="d carried">carried forward</span></td><td>None, on principle</td><td>Every such record, intact</td></tr>
+          <tr><td class="id">L-07</td><td>Requested output and its consumers</td><td><span class="d closed">closed</span></td><td>The command contains no output operation</td><td>None from the command</td></tr>
+          <tr><td class="id">L-08</td><td>A person's memory</td><td><span class="d carried">carried forward</span></td><td>No technical inverse exists</td><td>The memory, including readers' recollection of the item in L-15</td></tr>
+          <tr><td class="id">L-09</td><td>Released memory, swap, dumps, residue</td><td><span class="d reduced">reduced</span></td><td>No program data; locked guest memory; zero-on-free host requirement</td><td>Physical remanence and processor caches</td></tr>
+          <tr><td class="id">L-10</td><td>Interrupted cleanup</td><td><span class="d closed">closed</span></td><td>The command acquires nothing that requires cleanup</td><td>None from the command; environment release is L-16</td></tr>
+          <tr><td class="id">L-11</td><td>Concurrent activity and attribution</td><td><span class="d reduced">reduced</span></td><td>Matched control arms, single-processor guest, repeated trials</td><td>Host-level concurrency, stated as a detection bound</td></tr>
+          <tr><td class="id">L-12</td><td>Interpreter hooks and start-up writes</td><td><span class="d closed">closed</span></td><td>No interpreter, no dynamic loader, no configuration file</td><td>None</td></tr>
+          <tr><td class="id">L-13</td><td>Installation and download records</td><td><span class="d moved">moved</span></td><td>Installer <code>undo-install</code> and its receipt</td><td>Server logs, transfer records, backups, package-manager logs, directory timestamps, distributed copies of 1.0.0 documentation</td></tr>
+          <tr><td class="id">L-14</td><td>Effects outside the inventory</td><td><span class="d reduced">reduced</span></td><td>Versioned manifest, unknown-surface list, seeded-fault campaign</td><td>Surfaces that nobody has listed</td></tr>
+          <tr><td class="id">L-15</td><td>1.0.0 FAQ entry 16</td><td><span class="d closed">closed</span></td><td>Withdrawal: entry removed, number retired, no successor issued</td><td>None in the 2.0.0 documentation set; distributed copies are carried under L-13 and recollection under L-08</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Entries introduced by 2.0.0</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>ID</th><th>New effect</th><th>Severity</th><th>Treatment</th></tr></thead>
+        <tbody>
+          <tr><td class="id">L-16</td><td>Creating, running and releasing the qualified environment: host processes, memory, storage reads, CPU time, and the launcher's own shell or scheduler record</td><td>High</td><td>Present in both arms, disclosed in the verdict and measured separately against an idle host. Interrupted release is detected and completed at the next launcher start.</td></tr>
+          <tr><td class="id">L-17</td><td>Observer manifests, verdicts and companion reports</td><td>Medium</td><td>Held in memory and discarded by default. Written only to a destination the operator names.</td></tr>
+          <tr><td class="id">L-18</td><td>The installer receipt, installed files, and changed parent-directory timestamps</td><td>Medium</td><td>Receipt removed last during reversal. Directory timestamps are not rewritten.</td></tr>
+          <tr><td class="id">L-19</td><td>The line in a shell start-up file that loads the integration</td><td>Medium</td><td>Added by the operator, not by the installer. The installer prints the exact line for addition and removal.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>The two entries carried forward</h2>
+    <div class="col">
+      <h3>L-06, audit and security records</h3>
+      <p>These records belong to the authorities that collect them, and their integrity is a condition of any credible acceptance test. Version 2.0.0 carries this entry forward on principle and will not schedule its closure.</p>
+      <h3>L-08, human memory</h3>
+      <p>No mechanism is offered, and none is under investigation. Unattended launch reduces the number of people who observe a run. It does not affect those who configured the schedule or later read its records.</p>
+      <p>The 1.0.0 second-observer test is retained. An auditor watches one direct launch through an independent monitoring channel and then confirms in writing whether the record remains and whether they recall the event. The expected answer to both questions is yes. A release may not describe either entry as closed.</p>
+    </div>
+
+    <h2>L-15, 1.0.0 FAQ entry 16</h2>
+    <div class="col">
+      <p>This entry is a residual effect of the 1.0.0 release rather than of an invocation. It is closed by withdrawal, in four parts.</p>
+      <ol>
+        <li>The entry is removed from the 2.0.0 documentation set.</li>
+        <li>The number 16 is retired and is not reassigned. If the sequence is extended beyond 15, the next number is 17.</li>
+        <li>No successor entry is issued.</li>
+        <li>The 2.0.0 documentation contains no FAQ entry whose form is a bare interrogative. Every FAQ entry must name the component, behaviour or status to which it refers.</li>
+      </ol>
+      <p>Withdrawal does not reach copies of the 1.0.0 documentation already distributed, which are carried under L-13, or readers' recollection of the entry, which is carried under L-08.</p>
+    </div>
+
+    <h2>Items from the 1.0.0 roadmap</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Item</th><th>Disposition</th><th>Position</th></tr></thead>
+        <tbody>
+          <tr><td>Undo the download of the program</td><td>In scope for local artifacts</td><td><code>undo-install</code> records and reverses what it created.</td></tr>
+          <tr><td>Undo the decision to write the program</td><td>Withdrawn</td><td>No before-state, ownership or acceptance criterion can be established.</td></tr>
+          <tr><td>Enterprise SSO</td><td>Deferred to 2.1.0</td><td>Limited to distribution administration. Excluded from invocation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>The 2.0.0 specification is the authority for every statement about 2.0.0 on this site.</span>
+    <span><a href="spec-2.0.0.html">Specification</a> · <a href="briefing-2.0.0.html">Briefing</a> · <a href="deliverable-1.0.0.html">1.0.0 deliverable</a></span>
+  </div>
+</footer>
+</body>
+</html>

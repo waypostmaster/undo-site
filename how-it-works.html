@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How UNDO 2.0.0 works: the command, the net effect budget, the qualified launch environment, the independent observer and the acceptance campaign.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:,">
+<title>How UNDO works</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="index.html">undo</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">Overview</a>
+      <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="register.html">Limitation register</a>
+      <a href="applications.html">Applications</a>
+      <a href="readers.html">For each reader</a>
+      <a href="documents.html">Documents</a>
+    </nav>
+  </div>
+</header>
+<div class="control">
+  <div class="wrap">
+    <dl>
+      <div><dt>Page</dt><dd>How it works</dd></div>
+      <div><dt>Released</dt><dd>1.0.0</dd></div>
+      <div><dt>In specification</dt><dd>2.0.0</dd></div>
+      <div><dt>Status</dt><dd><span class="stamp">Draft for client review</span></dd></div>
+    </dl>
+  </div>
+</div>
+<main>
+  <div class="wrap">
+    <div class="col">
+      <p class="eyebrow">Sections 3, 7, 8, 9 and 10 of the specification</p>
+      <h1>How it works</h1>
+      <p class="lede">The command reads its argument count, selects a status and exits. In a qualified launch, other components prepare the environment and decide, from outside the command, what the run changed.</p>
+    </div>
+    <div class="notice col">
+      <p>Version 1.0.0 is the released version. Version 2.0.0 is a specification in draft. No 2.0.0 component is built or measured. Numeric figures on this site are acceptance targets unless a sentence says otherwise.</p>
+    </div>
+
+    <h2>The command</h2>
+    <div class="col">
+      <p>At entry the operating system has placed the argument count on the stack. The command reads that count, selects status <code>2</code> or <code>3</code>, and requests process exit. It has no writable data segment, heap or signal handler.</p>
+      <p>The command does not detect whether it is in a qualified environment. Doing so would require further operations and would make its behaviour depend on the measurement.</p>
+      <p>The first certified platforms are Linux on x86-64 and AArch64, where the system-call interface is a stable contract and a static executable without a runtime library is supported. Other operating systems require a system library or loader at process start. They need separate budgets and are scheduled for 2.1.0.</p>
+    </div>
+
+    <h2>The net effect budget</h2>
+    <p class="col">Version 1.0.0 was accepted against its own list of cleanup actions. Version 2.0.0 is accepted against measured difference, within this budget.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>ID</th><th>Measure</th><th class="num">Direct launch</th><th class="num">Qualified launch</th></tr></thead>
+        <tbody>
+          <tr><td class="id">B-01</td><td>System calls made by the command after its image is loaded</td><td class="num">1</td><td class="num">1</td></tr>
+          <tr><td class="id">B-02</td><td>User-mode instructions on the longest path, by disassembly</td><td class="num">≤ 16</td><td class="num">≤ 16</td></tr>
+          <tr><td class="id">B-03</td><td>Files loaded to start the command</td><td class="num">1</td><td class="num">1</td></tr>
+          <tr><td class="id">B-04</td><td>Size of the executable image on disk</td><td class="num">≤ 4,096 bytes</td><td class="num">≤ 4,096 bytes</td></tr>
+          <tr><td class="id">B-05</td><td>Bytes written by the command to any descriptor</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="id">B-06</td><td>Descriptors opened or duplicated by the command</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="id">B-07</td><td>Processes created by the command</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="id">B-08</td><td>Files created, removed, renamed or changed in content at T2</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="id">B-09</td><td>File timestamps changed at T2</td><td class="num">≤ 1 (executable access time)</td><td class="num">0</td></tr>
+          <tr><td class="id">B-10</td><td>Process-table entries remaining after the parent collects the status</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="id">B-11</td><td>Differences that map to no register entry</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="id">B-12</td><td>Reduction in median CPU time per launch, relative to 1.0.0 on the same host</td><td class="num">≥ 90%</td><td class="num">Reported</td></tr>
+          <tr><td class="id">B-13</td><td>Protected differences missing where recording is configured</td><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="col small">B-08 and B-09 exclude protected records and the parent's own files, such as a scheduler journal, which belong to L-04 and L-06. B-12 is provisional until milestone M0 measures the 1.0.0 baseline. T1 is the moment at which the parent has collected the command's exit status. T2 is the later of 60 seconds after T1 and complete release of the qualified environment. Acceptance is decided at T2.</p>
+
+    <h2>When a release conforms</h2>
+    <p class="col">A release conforms when all four statements hold.</p>
+    <ol class="steps col">
+      <li>Every difference between an invocation and its matched control falls within the net effect budget.</li>
+      <li>Every observed difference maps to an entry in the limitation register. The permitted number of unmapped differences is zero.</li>
+      <li>Every surface that was not measured is listed as unknown. An unknown surface is never counted as equal.</li>
+      <li>The finding is made by a component that the command does not contain, launch or control.</li>
+    </ol>
+
+    <h2>The qualified launch environment</h2>
+    <p class="col">The environment is a disposable virtual machine with one virtual processor, defined by a versioned profile. <code>undo-env</code> checks every item of the profile before launch. If any item fails it returns <code>5</code> and does not launch the command.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Property</th><th>Requirement</th><th>Entry addressed</th></tr></thead>
+        <tbody>
+          <tr><td>Kernel and root image</td><td>Fixed digest, mounted read-only</td><td class="id">L-01, L-05</td></tr>
+          <tr><td>Writable storage</td><td>Memory-backed overlay, discarded on release</td><td class="id">L-01, L-03</td></tr>
+          <tr><td>Network</td><td>No device present</td><td class="id">L-14</td></tr>
+          <tr><td>Guest memory</td><td>Locked on the host; host clears pages when freed</td><td class="id">L-09</td></tr>
+          <tr><td>Crash dumps and swap</td><td>Disabled in the guest</td><td class="id">L-09</td></tr>
+          <tr><td>Launch method</td><td>Guest agent starts the command directly, with no shell and an empty environment list</td><td class="id">L-04, L-09</td></tr>
+          <tr><td>Audit</td><td>Follows host policy; records exported through a one-way channel before release</td><td class="id">L-06</td></tr>
+          <tr><td>Concurrent guest tasks</td><td>Fixed list, identical in both arms</td><td class="id">L-11</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Run sequence</h3>
+    <ol class="steps col">
+      <li><code>undo-env</code> checks the profile and starts the guest.</li>
+      <li>The guest agent sends a state listing to <code>undo-observe</code>.</li>
+      <li>The guest agent launches the command and collects status <code>3</code>. This is T1.</li>
+      <li>The guest agent sends a second state listing.</li>
+      <li>The guest exports its audit records, and the host collector acknowledges them.</li>
+      <li><code>undo-env</code> stops the guest. <code>undo-observe</code> inspects the overlay, and the guest is then released.</li>
+      <li><code>undo-observe</code> compares host surfaces at T2 and issues the verdict.</li>
+      <li><code>undo-env</code> returns the corresponding status.</li>
+    </ol>
+    <p class="col">In the control arm, step 3 is replaced by a wait of the same length.</p>
+
+    <h2>The independent observer</h2>
+    <div class="col">
+      <p><code>undo-observe</code> runs on the host and has read-only access to the stopped guest's overlay. It is built from a separate source tree, maintained by a different role from the command, and shares no code with it.</p>
+      <p>By default, a run is compared with a reference control manifest supplied with the environment image. With <code>--paired</code>, a fresh control arm is executed for the comparison. Certification accepts paired evidence only.</p>
+    </div>
+
+    <h2>Commands and exit statuses</h2>
+<pre class="col"><code>/opt/undo/bin/undo
+undo-env check | run [--paired] [--report PATH]
+undo-observe compare CONTROL TREATMENT
+undo-install fetch | apply | verify | reverse
+undo-report version | help | scope | plan</code></pre>
+    <div class="tbl">
+      <table>
+        <thead><tr><th class="num">Status</th><th><code>undo</code></th><th><code>undo-env run</code></th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td>Never returned</td><td>Execution completed; the observer found it within budget for the named profile and manifest</td></tr>
+          <tr><td class="num">1</td><td>Never returned</td><td>Operational error</td></tr>
+          <tr><td class="num">2</td><td>One or more arguments supplied</td><td>Unsupported or conflicting arguments</td></tr>
+          <tr><td class="num">3</td><td>Execution completed; residual effects not assessed and assumed to remain</td><td>Never returned</td></tr>
+          <tr><td class="num">4</td><td>Never returned</td><td>Execution completed; at least one difference exceeded the budget</td></tr>
+          <tr><td class="num">5</td><td>Never returned</td><td>Host or profile did not qualify; the command was not launched</td></tr>
+          <tr><td class="num">6</td><td>Never returned</td><td>Indeterminate: incomplete measurement or unacknowledged audit export</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="col">Status <code>0</code> is limited to the named profile and manifest. It does not certify the full requirement, and the verdict must say so. The other companions return <code>0</code> on success, <code>1</code> on error and <code>2</code> on incorrect usage. Their <code>0</code> makes no restoration claim.</p>
+
+    <h2>The acceptance campaign</h2>
+    <p class="col">The campaign is repeated on each certified platform.</p>
+    <ol class="steps col">
+      <li><strong>Calibrate.</strong> Run 200 control-to-control pairs. Fields that vary are listed as noise. A field named in the budget may not be placed on this list; if it varies, the environment is corrected and calibration restarts.</li>
+      <li><strong>Challenge.</strong> Run 12 seeded-fault variants, 100 times each. The variants include a file created, a file altered, an access time changed, one byte of output, a child process, a leftover process, a changed file mode, and an audit record withheld by the test harness. All 1,200 runs must be rejected.</li>
+      <li><strong>Compare.</strong> Run 1,000 treatment-to-control pairs in randomised order. The observer receives arms labelled A and B, without being told which is the treatment.</li>
+      <li><strong>Decide.</strong> Record every difference at T2, map each to the register, and evaluate the budget.</li>
+      <li><strong>Repeat independently.</strong> A person outside the development team repeats steps 1 to 4 from the published artifacts, using 100 pairs in step 3.</li>
+    </ol>
+    <div class="col">
+      <p>Step 2 precedes step 3 because a finding of no difference is acceptable only from an observer already shown to report one.</p>
+      <p>Zero differences in a finite campaign do not establish that differences cannot occur. With 1,000 independent matched pairs and no difference observed, the approximate 95% upper bound on the rate of occurrence is 0.3%. The verdict must quote the number of pairs and this bound.</p>
+      <p>System-call tracing alters the execution it measures. The trace test is therefore run separately from the campaign, and no traced run counts toward it.</p>
+    </div>
+
+    <h2>Audit and security records</h2>
+    <div class="col">
+      <p>No component may delete, alter, delay, filter or suppress an audit record, security event or monitoring observation. This is a permanent exclusion, not a limitation awaiting a mechanism. It has three consequences.</p>
+      <ol>
+        <li>The full acceptance condition cannot be met on a system that records process execution. This outcome is accepted.</li>
+        <li>A record that should exist and does not is a failed test under B-13, not an improved result.</li>
+        <li>Discarding a guest must not discard its audit trail. Export precedes release, and a failed export prevents it.</li>
+      </ol>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>The 2.0.0 specification is the authority for every statement about 2.0.0 on this site.</span>
+    <span><a href="spec-2.0.0.html">Specification</a> · <a href="briefing-2.0.0.html">Briefing</a> · <a href="deliverable-1.0.0.html">1.0.0 deliverable</a></span>
+  </div>
+</footer>
+</body>
+</html>
